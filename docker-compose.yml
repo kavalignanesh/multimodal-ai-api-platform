@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    container_name: multimodal-ai-api
+
+    env_file:
+      - .env
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      DATABASE_URL: "sqlite:////app/data/multimodal_ai.db"
+      DEBUG: "false"
+      OLLAMA_URL: "http://host.docker.internal:11434/api/generate"
+      OLLAMA_MODEL: "llama3.2:1b"
+
+    volumes:
+      - ./uploads:/app/uploads
+      - ./audio_uploads:/app/audio_uploads
+      - ./chroma_db:/app/chroma_db
+      - ./data:/app/data
+      - whisper_cache:/root/.cache/huggingface
+
+    restart: unless-stopped
+
+volumes:
+  whisper_cache:
