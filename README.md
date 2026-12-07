@@ -269,3 +269,12 @@ B.Tech – Electronics and Communication Engineering
 GitHub: https://github.com/kavalignanesh
 
 LinkedIn: https://www.linkedin.com/in/gnaneshkavali/
+## API Documentation
+
+The platform provides interactive API documentation through Swagger UI.
+
+### Documents API
+![Documents API](docs/api-docs-documents.png)
+
+### Authentication, AI Chat, Users and Voice APIs
+![Other API Endpoints](docs/api-docs-auth-chat-voice.png)
