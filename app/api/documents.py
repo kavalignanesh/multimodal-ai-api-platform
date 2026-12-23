@@ -16,6 +16,7 @@ from app.db.database import get_db
 from app.models.document import Document
 from app.models.user import User
 from app.core.security import get_current_user
+from app.filename import safe_upload_filename
 from app.services.document_processing import process_document
 from app.services.vector_store import (
     store_document_chunks,
@@ -49,8 +50,7 @@ async def upload_document(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    original_filename = (file.filename or "").replace("\\", "/")
-    safe_filename = Path(original_filename).name
+    safe_filename = safe_upload_filename(file.filename)
     extension = Path(safe_filename).suffix.lower()
 
     if not safe_filename or extension not in ALLOWED_EXTENSIONS:
