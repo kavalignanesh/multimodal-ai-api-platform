@@ -12,6 +12,7 @@ from fastapi import (
 from sqlalchemy.orm import Session
 
 from app.core.security import get_current_user
+from app.filename import safe_upload_filename
 from app.db.database import get_db
 from app.models.user import User
 from app.models.document import Document
@@ -62,8 +63,7 @@ AUDIO_SIGNATURES = {
 
 
 async def save_audio_file(file: UploadFile) -> Path:
-    original_filename = (file.filename or "").replace("\\", "/")
-    safe_filename = Path(original_filename).name
+    safe_filename = safe_upload_filename(file.filename)
     extension = Path(safe_filename).suffix.lower()
 
     if not safe_filename or extension not in ALLOWED_AUDIO_TYPES:
@@ -145,7 +145,7 @@ async def transcribe_voice(
         return {
             "message": "Audio transcribed successfully!",
             "user_id": current_user.id,
-            "filename": file.filename,
+            "filename": safe_upload_filename(file.filename),
             "transcription": result["transcription"],
             "language": result["language"],
             "language_probability": result["language_probability"]
