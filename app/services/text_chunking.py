@@ -23,6 +23,8 @@ def split_text_into_chunks(
         if chunk.strip():
             chunks.append(chunk)
 
+        if end >= len(words):
+            break
         start += chunk_size - chunk_overlap
 
     return chunks
